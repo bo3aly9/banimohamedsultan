@@ -80,7 +80,6 @@
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn:hover { opacity: 0.95; transform: translateY(-2px); }
 
-    /* مساحات الإعلانات */
     .ad-slot {
       display: flex;
       align-items: center;
@@ -410,8 +409,7 @@
   </header>
 
   <main class="wrap">
-    <!-- 1. إعلان كبير في الصفحة الرئيسية -->
-    <a class="ad-slot ad-slot-home" data-ad-slot="home_banner" target="_blank" rel="noopener" href="https://wa.me/201026465273?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9%20%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A8%D9%86%D9%8A%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B3%D9%84%D8%B7%D8%A7%D9%86">
+    <a class="ad-slot ad-slot-home" data-ad-slot="home_banner" target="_blank" rel="noopener" href="https://wa.me/201026465273">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span class="ad-tag">إعلان مميز</span>
         <div class="ad-copy">
@@ -446,7 +444,6 @@
       </div>
       <div id="adminList"></div>
 
-      <!-- إدارة صور الإعلانات بمقاساتها -->
       <div class="ads-manager">
         <h3 style="margin:0;">إدارة صور الإعلانات بمقاساتها</h3>
         <span class="hint">ارفع صورة من الجهاز لكل مساحة إعلانية بالمقاس الموصى به، أو احذفها للعودة للبنر الافتراضي.</span>
@@ -474,40 +471,19 @@
     </div>
   </footer>
 
-  <!-- Modal إضافة رقم -->
   <div class="modal-backdrop" id="addModal">
     <div class="modal">
-      <!-- 2. إعلان مع إضافة الخدمة -->
-      <a class="ad-slot ad-slot-modal" data-ad-slot="add_modal_banner" target="_blank" rel="noopener" href="https://wa.me/201026465273?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D8%B9%D9%86%D8%AF%20%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9">
-        <div class="ad-copy">
-          <strong>أعلن هنا — التواصل واتساب 01026465273</strong>
-          <span>إعلان مع إضافة الخدمة</span>
-        </div>
+      <a class="ad-slot ad-slot-modal" data-ad-slot="add_modal_banner" target="_blank" rel="noopener" href="https://wa.me/201026465273">
+        <div class="ad-copy"><strong>أعلن هنا — التواصل واتساب 01026465273</strong><span>إعلان مع إضافة الخدمة</span></div>
         <span class="ad-cta">واتساب</span>
       </a>
       <h3 style="margin-top:0;">إضافة رقم جديد للمراجعة</h3>
       <form id="addForm">
-        <div class="field">
-          <label>الاسم *</label>
-          <input type="text" id="fName" required placeholder="مثال: محمود حسن" />
-        </div>
-        <div class="field">
-          <label>التصنيف *</label>
-          <select id="fCategory" required></select>
-        </div>
-        <div class="field">
-          <label>الصنعة / التخصص *</label>
-          <input type="text" id="fCraft" list="craftSuggestions" required placeholder="مثال: سباك أو باطنة أو صيدلي" />
-          <datalist id="craftSuggestions"></datalist>
-        </div>
-        <div class="field">
-          <label>رقم الهاتف *</label>
-          <input type="tel" id="fPhone" required placeholder="010xxxxxxxx" />
-        </div>
-        <div class="field">
-          <label>العنوان *</label>
-          <input type="text" id="fAddress" required placeholder="مثال: شارع البحر - بني محمد سلطان" />
-        </div>
+        <div class="field"><label>الاسم *</label><input type="text" id="fName" required placeholder="مثال: محمود حسن" /></div>
+        <div class="field"><label>التصنيف *</label><select id="fCategory" required></select></div>
+        <div class="field"><label>الصنعة / التخصص *</label><input type="text" id="fCraft" list="craftSuggestions" required placeholder="مثال: سباك أو باطنة أو صيدلي" /><datalist id="craftSuggestions"></datalist></div>
+        <div class="field"><label>رقم الهاتف *</label><input type="tel" id="fPhone" required placeholder="010xxxxxxxx" /></div>
+        <div class="field"><label>العنوان *</label><input type="text" id="fAddress" required placeholder="مثال: شارع البحر - بني محمد سلطان" /></div>
         <div class="field">
           <label>صورة (اختياري — رفع من الجهاز)</label>
           <input type="file" id="fImageFile" accept="image/*" />
@@ -522,32 +498,16 @@
     </div>
   </div>
 
-  <!-- Modal تعديل طلب/رقم للأدمن -->
   <div class="modal-backdrop" id="editModal">
     <div class="modal">
       <h3 style="margin-top:0;">تعديل بيانات الطلب</h3>
       <form id="editForm">
         <input type="hidden" id="eId" />
-        <div class="field">
-          <label>الاسم *</label>
-          <input type="text" id="eName" required />
-        </div>
-        <div class="field">
-          <label>التصنيف *</label>
-          <select id="eCategory" required></select>
-        </div>
-        <div class="field">
-          <label>الصنعة / التخصص *</label>
-          <input type="text" id="eCraft" list="craftSuggestions" required />
-        </div>
-        <div class="field">
-          <label>رقم الهاتف *</label>
-          <input type="tel" id="ePhone" required />
-        </div>
-        <div class="field">
-          <label>العنوان *</label>
-          <input type="text" id="eAddress" required />
-        </div>
+        <div class="field"><label>الاسم *</label><input type="text" id="eName" required /></div>
+        <div class="field"><label>التصنيف *</label><select id="eCategory" required></select></div>
+        <div class="field"><label>الصنعة / التخصص *</label><input type="text" id="eCraft" list="craftSuggestions" required /></div>
+        <div class="field"><label>رقم الهاتف *</label><input type="tel" id="ePhone" required /></div>
+        <div class="field"><label>العنوان *</label><input type="text" id="eAddress" required /></div>
         <div class="field">
           <label>تغيير الصورة (اختياري — رفع من الجهاز)</label>
           <input type="file" id="eImageFile" accept="image/*" />
@@ -556,13 +516,7 @@
           </div>
           <img id="eImagePreview" alt="معاينة الصورة" style="display:none;width:100%;max-height:175px;object-fit:cover;border-radius:12px;margin-top:8px;border:1px solid var(--border);" />
         </div>
-        <div class="field">
-          <label>الحالة</label>
-          <select id="eStatus">
-            <option value="pending">قيد المراجعة</option>
-            <option value="approved">منشور</option>
-          </select>
-        </div>
+        <div class="field"><label>الحالة</label><select id="eStatus"><option value="pending">قيد المراجعة</option><option value="approved">منشور</option></select></div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
           <button type="button" class="btn btn-outline" id="closeEditBtn">إلغاء</button>
           <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
@@ -571,15 +525,10 @@
     </div>
   </div>
 
-  <!-- Modal التقييمات الخماسية والكتابية -->
   <div class="modal-backdrop" id="reviewModal">
     <div class="modal">
-      <!-- 4. إعلان عند المراجعة -->
-      <a class="ad-slot ad-slot-modal" data-ad-slot="review_modal_banner" target="_blank" rel="noopener" href="https://wa.me/201026465273?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D8%A7%D8%AA">
-        <div class="ad-copy">
-          <strong>أعلن هنا — التواصل واتساب 01026465273</strong>
-          <span>إعلان عند المراجعة والتقييم</span>
-        </div>
+      <a class="ad-slot ad-slot-modal" data-ad-slot="review_modal_banner" target="_blank" rel="noopener" href="https://wa.me/201026465273">
+        <div class="ad-copy"><strong>أعلن هنا — التواصل واتساب 01026465273</strong><span>إعلان عند المراجعة والتقييم</span></div>
         <span class="ad-cta">واتساب</span>
       </a>
       <h3 id="reviewTitle" style="margin-top:0;">التقييمات والآراء</h3>
@@ -588,21 +537,13 @@
         <div class="field">
           <label>اختر التقييم (من 5 نجوم)</label>
           <div class="star-picker" id="starPicker">
-            <button type="button" data-val="1">★</button>
-            <button type="button" data-val="2">★</button>
-            <button type="button" data-val="3">★</button>
-            <button type="button" data-val="4">★</button>
+            <button type="button" data-val="1">★</button><button type="button" data-val="2">★</button>
+            <button type="button" data-val="3">★</button><button type="button" data-val="4">★</button>
             <button type="button" data-val="5">★</button>
           </div>
         </div>
-        <div class="field">
-          <label>اسمك (اختياري)</label>
-          <input type="text" id="rAuthor" placeholder="مثال: أحمد علي" />
-        </div>
-        <div class="field">
-          <label>تقييمك الكتابي *</label>
-          <textarea id="rComment" rows="3" required placeholder="اكتب تجربتك مع الخدمة أو الصنايعي..."></textarea>
-        </div>
+        <div class="field"><label>اسمك (اختياري)</label><input type="text" id="rAuthor" placeholder="مثال: أحمد علي" /></div>
+        <div class="field"><label>تقييمك الكتابي *</label><textarea id="rComment" rows="3" required placeholder="اكتب تجربتك مع الخدمة أو الصنايعي..."></textarea></div>
         <div style="display:flex;gap:8px;justify-content:flex-end;">
           <button type="button" class="btn btn-outline" id="closeReviewBtn">إغلاق</button>
           <button type="submit" class="btn btn-primary">إرسال التقييم</button>
@@ -612,19 +553,12 @@
     </div>
   </div>
 
-  <!-- Modal دخول الأدمن -->
   <div class="modal-backdrop" id="adminLoginModal">
     <div class="modal" style="max-width:380px;">
       <h3 style="margin-top:0;">تسجيل دخول الأدمن</h3>
       <form id="adminLoginForm">
-        <div class="field">
-          <label>اسم المستخدم</label>
-          <input type="text" id="adminUser" required autocomplete="username" />
-        </div>
-        <div class="field">
-          <label>كلمة المرور</label>
-          <input type="password" id="adminPass" required autocomplete="current-password" />
-        </div>
+        <div class="field"><label>اسم المستخدم</label><input type="text" id="adminUser" required autocomplete="username" /></div>
+        <div class="field"><label>كلمة المرور</label><input type="password" id="adminPass" required autocomplete="current-password" /></div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
           <button type="button" class="btn btn-outline" id="closeLoginBtn">إلغاء</button>
           <button type="submit" class="btn btn-primary">دخول</button>
@@ -655,10 +589,10 @@
     const AD_WA_URL = "https://wa.me/201026465273?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A8%D9%86%D9%8A%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B3%D9%84%D8%B7%D8%A7%D9%86";
 
     const AD_SLOTS = {
-      home_banner: { title: "إعلان الصفحة الرئيسية", sizeLabel: "1120 × 210 px", maxW: 1120, ratio: 1120 / 210, imgClass: "home" },
-      add_modal_banner: { title: "إعلان إضافة الخدمة", sizeLabel: "540 × 120 px", maxW: 640, ratio: 540 / 120, imgClass: "modal" },
-      service_card_banner: { title: "إعلان كل خدمة", sizeLabel: "400 × 96 px", maxW: 480, ratio: 400 / 96, imgClass: "card" },
-      review_modal_banner: { title: "إعلان عند المراجعة", sizeLabel: "540 × 115 px", maxW: 640, ratio: 540 / 115, imgClass: "modal" }
+      home_banner: { title: "إعلان الصفحة الرئيسية", sizeLabel: "1120 × 210 px", maxW: 960, quality: 0.62, imgClass: "home" },
+      add_modal_banner: { title: "إعلان إضافة الخدمة", sizeLabel: "540 × 120 px", maxW: 640, quality: 0.68, imgClass: "modal" },
+      service_card_banner: { title: "إعلان كل خدمة", sizeLabel: "400 × 96 px", maxW: 480, quality: 0.68, imgClass: "card" },
+      review_modal_banner: { title: "إعلان عند المراجعة", sizeLabel: "540 × 115 px", maxW: 640, quality: 0.68, imgClass: "modal" }
     };
 
     const CATEGORY_ICONS = {
@@ -735,13 +669,13 @@
     const showToast = (msg) => {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
-      setTimeout(() => toastEl.classList.remove("show"), 4200);
+      setTimeout(() => toastEl.classList.remove("show"), 4500);
     };
 
     onSnapshot(query(collection(db, "listings"), orderBy("createdAt", "desc")), (snap) => {
       listings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderAll();
-    }, () => showToast("تعذر الاتصال بقاعدة البيانات"));
+    }, (err) => { console.error("listings snapshot:", err); showToast("تعذر الاتصال بقاعدة البيانات"); });
 
     onSnapshot(query(collection(db, "reviews"), orderBy("createdAt", "desc")), (snap) => {
       reviews = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -750,7 +684,7 @@
       if (document.getElementById("reviewModal").classList.contains("open") && activeReviewId) {
         renderReviewsList(activeReviewId);
       }
-    }, () => {});
+    }, (err) => console.error("reviews snapshot:", err));
 
     onSnapshot(collection(db, "ads"), (snap) => {
       adsMap = {};
@@ -758,7 +692,7 @@
       renderAdSlots();
       renderPublicGrid();
       if (isAdmin) renderAdsAdmin();
-    }, () => {});
+    }, (err) => console.error("ads snapshot:", err));
 
     function renderAdSlots() {
       document.querySelectorAll("[data-ad-slot]").forEach(el => {
@@ -775,10 +709,7 @@
             el.innerHTML = `
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                 <span class="ad-tag">إعلان مميز</span>
-                <div class="ad-copy">
-                  <strong>أعلن هنا — التواصل واتساب 01026465273</strong>
-                  <span>مساحة إعلانية كبرى في الصفحة الرئيسية لزيادة وصول نشاطك لأهالي البلد</span>
-                </div>
+                <div class="ad-copy"><strong>أعلن هنا — التواصل واتساب 01026465273</strong><span>مساحة إعلانية كبرى في الصفحة الرئيسية لزيادة وصول نشاطك لأهالي البلد</span></div>
               </div>
               <span class="ad-cta">تواصل واتساب</span>
             `;
@@ -801,7 +732,7 @@
             <strong>${cfg.title}</strong>
             <span class="hint">المقاس المطلوب: ${cfg.sizeLabel}</span>
             ${hasImg ? `<img class="ad-admin-preview" src="${escapeAttr(ad.imageUrl)}" alt="${cfg.title}" />` : `<div class="ad-admin-preview" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.8rem;">بدون صورة (بنر افتراضي)</div>`}
-            <input type="file" accept="image/*" class="ad-file-input" />
+            <input type="file" accept="image/jpeg,image/png,image/webp" class="ad-file-input" />
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-primary ad-upload-btn" style="padding:7px 12px;font-size:0.84rem;">رفع وحفظ</button>
               ${hasImg ? `<button type="button" class="btn btn-danger ad-clear-btn" style="padding:7px 12px;font-size:0.84rem;">حذف الصورة</button>` : ""}
@@ -814,12 +745,21 @@
         const slotKey = card.dataset.slot;
         const cfg = AD_SLOTS[slotKey];
         const input = card.querySelector(".ad-file-input");
+        const uploadBtn = card.querySelector(".ad-upload-btn");
 
-        card.querySelector(".ad-upload-btn").onclick = async () => {
+        uploadBtn.onclick = async () => {
           const file = input.files?.[0];
           if (!file) return showToast("اختر صورة أولاً");
+          uploadBtn.disabled = true;
+          uploadBtn.textContent = "جاري الرفع...";
           try {
-            const compressed = await fileToCompressedDataUrl(file, cfg.maxW, 0.76);
+            let compressed = await fileToCompressedDataUrl(file, cfg.maxW, cfg.quality);
+            if (compressed.length > 900000) {
+              compressed = await fileToCompressedDataUrl(file, Math.min(cfg.maxW, 720), 0.5);
+            }
+            if (compressed.length > 950000) {
+              throw new Error("حجم الصورة بعد الضغط أكبر من حد Firestore");
+            }
             await setDoc(doc(db, "ads", slotKey), {
               slot: slotKey,
               imageUrl: compressed,
@@ -827,14 +767,26 @@
               updatedAt: Date.now()
             });
             showToast(`تم حفظ صورة ${cfg.title}`);
-          } catch {
-            showToast("تعذر رفع صورة الإعلان");
+          } catch (err) {
+            console.error("ad upload error:", err);
+            const reason = err?.code === "permission-denied"
+              ? "مرفوض من صلاحيات Firestore (راجع Rules لمجموعة ads)"
+              : (err?.message || "تعذر رفع صورة الإعلان");
+            showToast(reason);
+          } finally {
+            uploadBtn.disabled = false;
+            uploadBtn.textContent = "رفع وحفظ";
           }
         };
 
         card.querySelector(".ad-clear-btn")?.addEventListener("click", async () => {
-          await deleteDoc(doc(db, "ads", slotKey));
-          showToast(`تم حذف صورة ${cfg.title}`);
+          try {
+            await deleteDoc(doc(db, "ads", slotKey));
+            showToast(`تم حذف صورة ${cfg.title}`);
+          } catch (err) {
+            console.error("ad delete error:", err);
+            showToast("تعذر حذف صورة الإعلان");
+          }
         });
       });
     }
@@ -892,16 +844,16 @@
           img.onload = () => {
             const scale = Math.min(1, maxW / img.width);
             const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
-          img.onerror = reject;
+          img.onerror = () => reject(new Error("صيغة الصورة غير مدعومة"));
           img.src = reader.result;
         };
-        reader.onerror = reject;
+        reader.onerror = () => reject(new Error("تعذر قراءة الملف"));
         reader.readAsDataURL(file);
       });
     }
