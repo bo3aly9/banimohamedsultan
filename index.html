@@ -55,12 +55,7 @@
       justify-content: space-between;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2));
-    }
+    .brand-logo { width: 48px; height: 48px; flex-shrink: 0; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.2)); }
     h1 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.65rem); font-weight: 800; }
     .subtitle { margin: 2px 0 0; opacity: 0.92; font-size: clamp(0.8rem, 1.5vw, 0.95rem); }
     button, select, input, textarea { font-family: 'Cairo', sans-serif; }
@@ -92,10 +87,8 @@
       border-radius: 16px;
       padding: 12px 16px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
       overflow: hidden;
     }
-    .ad-slot:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); }
     .ad-slot.has-image { padding: 0; border-style: solid; border-color: var(--border); background: #fff; }
     .ad-slot-img { width: 100%; display: block; object-fit: cover; }
     .ad-slot-img.home { height: clamp(110px, 22vw, 210px); }
@@ -104,26 +97,10 @@
     .ad-slot-home { margin: 18px auto 0; min-height: 82px; }
     .ad-slot-modal { margin-bottom: 14px; padding: 10px 12px; border-radius: 12px; }
     .ad-slot-card { margin-top: 4px; padding: 9px 11px; border-radius: 12px; font-size: 0.82rem; }
-    .ad-tag {
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    .ad-tag { background: #fef3c7; color: #92400e; font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
     .ad-copy strong { display: block; font-size: 0.95rem; }
     .ad-copy span { color: var(--muted); font-size: 0.83rem; }
-    .ad-cta {
-      background: #16a34a;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 6px 12px;
-      border-radius: 10px;
-      white-space: nowrap;
-    }
+    .ad-cta { background: #16a34a; color: #fff; font-weight: 800; font-size: 0.82rem; padding: 6px 12px; border-radius: 10px; white-space: nowrap; }
 
     .controls {
       margin: 18px auto;
@@ -135,249 +112,68 @@
       gap: 14px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
-    .search-input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 1rem;
-      background: #fff;
-    }
-    .chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      max-height: 155px;
-      overflow-y: auto;
-      padding-bottom: 4px;
-    }
+    .search-input { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 1rem; background: #fff; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; max-height: 155px; overflow-y: auto; padding-bottom: 4px; }
     .chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: #f8fafc;
+      color: var(--text); font-weight: 600; font-size: 0.88rem; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px;
     }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 18px;
-      margin-bottom: 42px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 18px; margin-bottom: 42px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-      overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+      display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); overflow: hidden;
     }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09); }
     .card-img { width: 100%; height: 175px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
-    .badge {
-      align-self: flex-start;
-      background: #e6f4f1;
-      color: var(--primary-dark);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
+    .badge { align-self: flex-start; background: #e6f4f1; color: var(--primary-dark); padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
     .name { font-size: 1.15rem; font-weight: 800; margin: 0; }
     .meta { color: var(--muted); font-size: 0.92rem; }
-    .rating-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-    }
+    .rating-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
     .stars-display { color: var(--star); font-weight: 800; font-size: 0.95rem; }
-    .review-btn {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--primary-dark);
-    }
+    .review-btn { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; color: var(--primary-dark); }
     .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
-    .link-btn {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      padding: 9px 10px;
-      border-radius: 11px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
+    .link-btn { flex: 1; text-align: center; text-decoration: none; padding: 9px 10px; border-radius: 11px; font-weight: 700; font-size: 0.9rem; }
     .call-btn { background: var(--primary); color: #fff; }
     .wa-btn { background: #16a34a; color: #fff; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 540px;
-      border-radius: 20px;
-      padding: 22px;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
-    }
+    .modal { background: #fff; width: 100%; max-width: 540px; border-radius: 20px; padding: 22px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25); }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.9rem; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-    }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.95rem; }
     .hint { color: var(--muted); font-size: 0.8rem; margin-top: 4px; display: block; }
 
     .star-picker { display: flex; gap: 6px; direction: ltr; justify-content: flex-end; }
-    .star-picker button {
-      background: none;
-      border: none;
-      font-size: 1.7rem;
-      color: #cbd5e1;
-      cursor: pointer;
-      padding: 0;
-    }
+    .star-picker button { background: none; border: none; font-size: 1.7rem; color: #cbd5e1; cursor: pointer; padding: 0; }
     .star-picker button.active, .star-picker button:hover { color: var(--star); }
     .reviews-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; }
     .review-item { border: 1px solid var(--border); background: #f8fafc; border-radius: 12px; padding: 10px 12px; font-size: 0.88rem; }
 
-    .admin-panel {
-      display: none;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 40px;
-    }
+    .admin-panel { display: none; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 40px; }
     .admin-panel.open { display: block; }
+    .role-pill { background: #e6f4f1; color: var(--primary-dark); padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0 20px; }
     .stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
     .stat strong { display: block; font-size: 1.5rem; color: var(--primary-dark); }
-    .admin-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .ads-manager {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-    .ads-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
-    }
-    .ad-admin-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      background: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .ad-admin-preview {
-      width: 100%;
-      height: 84px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-    }
+    .admin-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .ads-manager, .managers-manager { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .ads-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 12px; }
+    .ad-admin-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #f8fafc; display: flex; flex-direction: column; gap: 8px; }
+    .ad-admin-preview { width: 100%; height: 84px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+    .manager-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
 
-    footer {
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      border-top: 1px solid var(--border);
-      padding: 20px 16px;
-      margin-top: auto;
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    footer { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border-top: 1px solid var(--border); padding: 20px 16px; margin-top: auto; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 0.9rem; }
     .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; }
     .footer-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .footer-wa { color: var(--primary-dark); text-decoration: none; font-weight: 700; }
-    .gear-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: #94a3b8;
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1rem;
-      opacity: 0.65;
-      transition: 0.2s ease;
-    }
+    .gear-btn { background: transparent; border: 1px solid transparent; color: #94a3b8; width: 34px; height: 34px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem; opacity: 0.65; transition: 0.2s ease; }
     .gear-btn:hover { opacity: 1; color: var(--primary-dark); background: #f1f5f9; border-color: var(--border); transform: rotate(35deg); }
 
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 24px;
-      background: #0f172a;
-      color: #fff;
-      padding: 13px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      display: none;
-      z-index: 100;
-      max-width: 90vw;
-    }
+    .toast { position: fixed; bottom: 24px; left: 24px; background: #0f172a; color: #fff; padding: 13px 18px; border-radius: 12px; font-weight: 700; display: none; z-index: 100; max-width: 90vw; }
     .toast.show { display: block; }
   </style>
 </head>
@@ -412,10 +208,7 @@
     <a class="ad-slot ad-slot-home" data-ad-slot="home_banner" target="_blank" rel="noopener" href="https://wa.me/201026465273">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span class="ad-tag">إعلان مميز</span>
-        <div class="ad-copy">
-          <strong>أعلن هنا — التواصل واتساب 01026465273</strong>
-          <span>مساحة إعلانية كبرى في الصفحة الرئيسية لزيادة وصول نشاطك لأهالي البلد</span>
-        </div>
+        <div class="ad-copy"><strong>أعلن هنا — التواصل واتساب 01026465273</strong><span>مساحة إعلانية كبرى في الصفحة الرئيسية لزيادة وصول نشاطك لأهالي البلد</span></div>
       </div>
       <span class="ad-cta">تواصل واتساب</span>
     </a>
@@ -430,8 +223,11 @@
 
     <section class="admin-panel" id="adminPanel">
       <div class="top-bar">
-        <h2 style="margin:0;">لوحة تحكم الأدمن</h2>
-        <button class="btn btn-outline" id="logoutAdminBtn">خروج من لوحة الأدمن</button>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2 style="margin:0;">لوحة التحكم</h2>
+          <span class="role-pill" id="roleBadge">مدير</span>
+        </div>
+        <button class="btn btn-outline" id="logoutAdminBtn">خروج</button>
       </div>
       <div class="stats">
         <div class="stat"><strong id="statApproved">0</strong><span>منشور</span></div>
@@ -444,9 +240,23 @@
       </div>
       <div id="adminList"></div>
 
-      <div class="ads-manager">
+      <!-- إدارة المديرين: للسوبر أدمن فقط -->
+      <div class="managers-manager" id="managersSection" style="display:none;">
+        <h3 style="margin:0;">إدارة المديرين (إدارة الموقع فقط بدون إعلانات)</h3>
+        <span class="hint">الحساب الافتراضي للمديرين: <code>admin</code> / <code>admin130199</code> — ويمكنك إضافة مديرين إضافيين.</span>
+        <form id="addManagerForm" class="manager-form-grid">
+          <input type="text" id="mName" placeholder="اسم المدير (اختياري)" />
+          <input type="text" id="mUsername" required placeholder="اسم المستخدم (مثال: mod1)" />
+          <input type="password" id="mPassword" required placeholder="كلمة المرور" />
+          <button type="submit" class="btn btn-primary">+ إضافة مدير</button>
+        </form>
+        <div id="managersList" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- إدارة صور الإعلانات: للسوبر أدمن فقط -->
+      <div class="ads-manager" id="adsSection" style="display:none;">
         <h3 style="margin:0;">إدارة صور الإعلانات بمقاساتها</h3>
-        <span class="hint">ارفع صورة من الجهاز لكل مساحة إعلانية بالمقاس الموصى به، أو احذفها للعودة للبنر الافتراضي.</span>
+        <span class="hint">متاحة للسوبر أدمن فقط — ارفع صورة من الجهاز لكل مساحة إعلانية أو احذفها.</span>
         <div class="ads-grid" id="adsAdminGrid"></div>
       </div>
     </section>
@@ -555,7 +365,7 @@
 
   <div class="modal-backdrop" id="adminLoginModal">
     <div class="modal" style="max-width:380px;">
-      <h3 style="margin-top:0;">تسجيل دخول الأدمن</h3>
+      <h3 style="margin-top:0;">تسجيل دخول الإدارة</h3>
       <form id="adminLoginForm">
         <div class="field"><label>اسم المستخدم</label><input type="text" id="adminUser" required autocomplete="username" /></div>
         <div class="field"><label>كلمة المرور</label><input type="password" id="adminPass" required autocomplete="current-password" /></div>
@@ -646,8 +456,10 @@
       "مكاتب بريد", "فودافون كاش", "ملاعب", "نوادي", "مراكز شباب"
     ];
 
-    const ADMIN_USER = "admin";
-    const ADMIN_PASS = "bms12344567";
+    const SUPER_ADMIN_USER = "superadmin";
+    const SUPER_ADMIN_PASS = "bms12344567";
+    const DEFAULT_MOD_USER = "admin";
+    const DEFAULT_MOD_PASS = "admin130199";
 
     const getIcon = (label) => CATEGORY_ICONS[label] || "📌";
     document.getElementById("statCats").textContent = CATEGORIES.length;
@@ -657,9 +469,10 @@
     let listings = [];
     let reviews = [];
     let adsMap = {};
+    let managers = [];
     let activeCategory = "الكل";
     let activeCraftSub = "";
-    let isAdmin = false;
+    let currentSession = null;
     let adminTab = "pending";
     let selectedRating = 5;
     let pendingAddImage = "";
@@ -672,10 +485,13 @@
       setTimeout(() => toastEl.classList.remove("show"), 4500);
     };
 
+    const isSuperAdmin = () => currentSession?.role === "super_admin";
+    const isStaffLoggedIn = () => Boolean(currentSession);
+
     onSnapshot(query(collection(db, "listings"), orderBy("createdAt", "desc")), (snap) => {
       listings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderAll();
-    }, (err) => { console.error("listings snapshot:", err); showToast("تعذر الاتصال بقاعدة البيانات"); });
+    }, () => showToast("تعذر الاتصال بقاعدة البيانات"));
 
     onSnapshot(query(collection(db, "reviews"), orderBy("createdAt", "desc")), (snap) => {
       reviews = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -684,15 +500,33 @@
       if (document.getElementById("reviewModal").classList.contains("open") && activeReviewId) {
         renderReviewsList(activeReviewId);
       }
-    }, (err) => console.error("reviews snapshot:", err));
+    }, () => {});
 
     onSnapshot(collection(db, "ads"), (snap) => {
       adsMap = {};
       snap.docs.forEach(d => { adsMap[d.id] = d.data(); });
       renderAdSlots();
       renderPublicGrid();
-      if (isAdmin) renderAdsAdmin();
-    }, (err) => console.error("ads snapshot:", err));
+      if (isSuperAdmin()) renderAdsAdmin();
+    }, () => {});
+
+    onSnapshot(collection(db, "staff_users"), (snap) => {
+      managers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (isSuperAdmin()) renderManagersList();
+    }, () => {});
+
+    function applyRoleVisibility() {
+      const superMode = isSuperAdmin();
+      document.getElementById("adsSection").style.display = superMode ? "block" : "none";
+      document.getElementById("managersSection").style.display = superMode ? "block" : "none";
+      document.getElementById("roleBadge").textContent = superMode
+        ? `سوبر أدمن (${currentSession.username})`
+        : `مدير موقع (${currentSession?.username || ""}) — إدارة فقط`;
+      if (superMode) {
+        renderAdsAdmin();
+        renderManagersList();
+      }
+    }
 
     function renderAdSlots() {
       document.querySelectorAll("[data-ad-slot]").forEach(el => {
@@ -706,13 +540,7 @@
         } else {
           el.classList.remove("has-image");
           if (slotKey === "home_banner") {
-            el.innerHTML = `
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <span class="ad-tag">إعلان مميز</span>
-                <div class="ad-copy"><strong>أعلن هنا — التواصل واتساب 01026465273</strong><span>مساحة إعلانية كبرى في الصفحة الرئيسية لزيادة وصول نشاطك لأهالي البلد</span></div>
-              </div>
-              <span class="ad-cta">تواصل واتساب</span>
-            `;
+            el.innerHTML = `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span class="ad-tag">إعلان مميز</span><div class="ad-copy"><strong>أعلن هنا — التواصل واتساب 01026465273</strong><span>مساحة إعلانية كبرى في الصفحة الرئيسية لزيادة وصول نشاطك لأهالي البلد</span></div></div><span class="ad-cta">تواصل واتساب</span>`;
           } else if (slotKey === "add_modal_banner") {
             el.innerHTML = `<div class="ad-copy"><strong>أعلن هنا — التواصل واتساب 01026465273</strong><span>إعلان مع إضافة الخدمة</span></div><span class="ad-cta">واتساب</span>`;
           } else {
@@ -723,6 +551,7 @@
     }
 
     function renderAdsAdmin() {
+      if (!isSuperAdmin()) return;
       const container = document.getElementById("adsAdminGrid");
       container.innerHTML = Object.entries(AD_SLOTS).map(([key, cfg]) => {
         const ad = adsMap[key];
@@ -748,53 +577,84 @@
         const uploadBtn = card.querySelector(".ad-upload-btn");
 
         uploadBtn.onclick = async () => {
+          if (!isSuperAdmin()) return showToast("غير مسموح للمديرين بتعديل الإعلانات");
           const file = input.files?.[0];
           if (!file) return showToast("اختر صورة أولاً");
           uploadBtn.disabled = true;
-          uploadBtn.textContent = "جاري الرفع...";
           try {
             let compressed = await fileToCompressedDataUrl(file, cfg.maxW, cfg.quality);
-            if (compressed.length > 900000) {
-              compressed = await fileToCompressedDataUrl(file, Math.min(cfg.maxW, 720), 0.5);
-            }
-            if (compressed.length > 950000) {
-              throw new Error("حجم الصورة بعد الضغط أكبر من حد Firestore");
-            }
-            await setDoc(doc(db, "ads", slotKey), {
-              slot: slotKey,
-              imageUrl: compressed,
-              sizeLabel: cfg.sizeLabel,
-              updatedAt: Date.now()
-            });
+            if (compressed.length > 900000) compressed = await fileToCompressedDataUrl(file, Math.min(cfg.maxW, 720), 0.5);
+            if (compressed.length > 950000) throw new Error("حجم الصورة أكبر من حد Firestore");
+            await setDoc(doc(db, "ads", slotKey), { slot: slotKey, imageUrl: compressed, sizeLabel: cfg.sizeLabel, updatedAt: Date.now() });
             showToast(`تم حفظ صورة ${cfg.title}`);
           } catch (err) {
-            console.error("ad upload error:", err);
-            const reason = err?.code === "permission-denied"
-              ? "مرفوض من صلاحيات Firestore (راجع Rules لمجموعة ads)"
-              : (err?.message || "تعذر رفع صورة الإعلان");
-            showToast(reason);
-          } finally {
-            uploadBtn.disabled = false;
-            uploadBtn.textContent = "رفع وحفظ";
-          }
+            showToast(err?.code === "permission-denied" ? "مرفوض من صلاحيات Firestore (ads)" : (err?.message || "تعذر رفع صورة الإعلان"));
+          } finally { uploadBtn.disabled = false; }
         };
 
         card.querySelector(".ad-clear-btn")?.addEventListener("click", async () => {
-          try {
-            await deleteDoc(doc(db, "ads", slotKey));
-            showToast(`تم حذف صورة ${cfg.title}`);
-          } catch (err) {
-            console.error("ad delete error:", err);
-            showToast("تعذر حذف صورة الإعلان");
-          }
+          if (!isSuperAdmin()) return showToast("غير مسموح للمديرين بحذف الإعلانات");
+          await deleteDoc(doc(db, "ads", slotKey));
+          showToast(`تم حذف صورة ${cfg.title}`);
         });
       });
     }
 
-    const craftSubSelect = document.getElementById("craftSubfilter");
-    craftSubSelect.innerHTML = `<option value="">كل تخصصات الصنايعية</option>` +
-      CRAFT_SUBCATEGORIES.map(c => `<option value="${c}">${getIcon(c)} ${c}</option>`).join("");
+    function renderManagersList() {
+      if (!isSuperAdmin()) return;
+      const container = document.getElementById("managersList");
+      const defaultRow = `
+        <div class="admin-item">
+          <div>
+            <strong>مدير الموقع الافتراضي</strong> —
+            <span style="color:var(--muted);">يوزر: <code>${DEFAULT_MOD_USER}</code> | صلاحية: إدارة الموقع فقط (بدون إعلانات)</span>
+          </div>
+          <span class="role-pill">ثابت</span>
+        </div>
+      `;
+      const extraRows = managers.map(m => `
+        <div class="admin-item" data-mid="${m.id}">
+          <div>
+            <strong>${escapeHtml(m.name || m.username)}</strong> —
+            <span style="color:var(--muted);">يوزر: <code>${escapeHtml(m.username)}</code> | صلاحية: إدارة الموقع فقط (بدون إعلانات)</span>
+          </div>
+          <button type="button" class="btn btn-danger btn-del-mgr">حذف المدير</button>
+        </div>
+      `).join("");
 
+      container.innerHTML = defaultRow + extraRows;
+
+      container.querySelectorAll(".btn-del-mgr").forEach(btn => {
+        btn.onclick = async () => {
+          const id = btn.closest("[data-mid]").dataset.mid;
+          await deleteDoc(doc(db, "staff_users", id));
+          showToast("تم حذف المدير");
+        };
+      });
+    }
+
+    document.getElementById("addManagerForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!isSuperAdmin()) return showToast("هذه الميزة للسوبر أدمن فقط");
+      const name = document.getElementById("mName").value.trim();
+      const username = document.getElementById("mUsername").value.trim().toLowerCase();
+      const password = document.getElementById("mPassword").value;
+      if (username === SUPER_ADMIN_USER || username === DEFAULT_MOD_USER) return showToast("اسم المستخدم محجوز");
+      if (managers.some(x => (x.username || "").toLowerCase() === username)) return showToast("اسم المستخدم موجود بالفعل");
+
+      await addDoc(collection(db, "staff_users"), {
+        name: name || username,
+        username,
+        password,
+        role: "moderator",
+        createdAt: Date.now()
+      });
+      e.target.reset();
+      showToast("تم إضافة المدير بصلاحية إدارة الموقع فقط");
+    };
+
+    const craftSubSelect = document.getElementById("craftSubfilter");
+    craftSubSelect.innerHTML = `<option value="">كل تخصصات الصنايعية</option>` + CRAFT_SUBCATEGORIES.map(c => `<option value="${c}">${getIcon(c)} ${c}</option>`).join("");
     const craftDatalist = document.getElementById("craftSuggestions");
     craftDatalist.innerHTML = CRAFT_SUBCATEGORIES.map(c => `<option value="${c}"></option>`).join("");
 
@@ -808,9 +668,7 @@
       btn.className = "chip" + (cat === "الكل" ? " active" : "");
       btn.innerHTML = `<span>${getIcon(cat)}</span><span>${cat}</span>`;
       btn.onclick = () => {
-        activeCategory = cat;
-        activeCraftSub = "";
-        craftSubSelect.value = "";
+        activeCategory = cat; activeCraftSub = ""; craftSubSelect.value = "";
         document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.textContent.includes(cat)));
         document.getElementById("craftSubfilterWrap").style.display = cat === "الصنايعية" ? "block" : "none";
         renderPublicGrid();
@@ -830,11 +688,8 @@
       if (digits.startsWith("01") && digits.length === 11) return "2" + digits;
       return digits;
     }
-
     function escapeAttr(val) { return String(val || "").replace(/"/g, "&quot;"); }
-    function escapeHtml(val) {
-      return String(val || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
+    function escapeHtml(val) { return String(val || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
     function fileToCompressedDataUrl(file, maxW = 540, quality = 0.68) {
       return new Promise((resolve, reject) => {
@@ -871,12 +726,7 @@
       if (ad && ad.imageUrl && ad.imageUrl.startsWith("data:image/")) {
         return `<a class="ad-slot ad-slot-card has-image" target="_blank" rel="noopener" href="${AD_WA_URL}"><img class="ad-slot-img ${cfg.imgClass}" src="${escapeAttr(ad.imageUrl)}" alt="${cfg.title}" /></a>`;
       }
-      return `
-        <a class="ad-slot ad-slot-card" target="_blank" rel="noopener" href="${AD_WA_URL}">
-          <div class="ad-copy"><strong>أعلن هنا — التواصل واتساب 01026465273</strong><span>إعلان خاص بالخدمة</span></div>
-          <span class="ad-cta">واتساب</span>
-        </a>
-      `;
+      return `<a class="ad-slot ad-slot-card" target="_blank" rel="noopener" href="${AD_WA_URL}"><div class="ad-copy"><strong>أعلن هنا — التواصل واتساب 01026465273</strong><span>إعلان خاص بالخدمة</span></div><span class="ad-cta">واتساب</span></a>`;
     }
 
     function renderPublicGrid() {
@@ -891,16 +741,14 @@
       });
 
       if (!approved.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">لا توجد أرقام منشورة حالياً. أضف أول رقم ثم وافق عليه من لوحة الأدمن.</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">لا توجد أرقام منشورة حالياً. أضف أول رقم ثم وافق عليه من لوحة الإدارة.</p>`;
         return;
       }
 
       grid.innerHTML = approved.map(item => {
         const wa = normalizePhone(item.phone);
         const { avg, count } = getRatingSummary(item.id);
-        const imgHtml = (item.imageUrl && item.imageUrl.startsWith("data:image/"))
-          ? `<img class="card-img" src="${escapeAttr(item.imageUrl)}" alt="${escapeAttr(item.name)}" loading="lazy" />`
-          : "";
+        const imgHtml = (item.imageUrl && item.imageUrl.startsWith("data:image/")) ? `<img class="card-img" src="${escapeAttr(item.imageUrl)}" alt="${escapeAttr(item.name)}" loading="lazy" />` : "";
         return `
           <article class="card">
             ${imgHtml}
@@ -960,7 +808,7 @@
           row.querySelector(".btn-delete")?.addEventListener("click", () => deleteItem(id));
         });
       }
-      renderAdsAdmin();
+      applyRoleVisibility();
     }
 
     const editModal = document.getElementById("editModal");
@@ -1043,15 +891,13 @@
         comment: document.getElementById("rComment").value.trim(),
         createdAt: Date.now()
       });
-      document.getElementById("rAuthor").value = "";
-      document.getElementById("rComment").value = "";
-      setStarPicker(5);
+      document.getElementById("rAuthor").value = ""; document.getElementById("rComment").value = ""; setStarPicker(5);
       showToast("تم إضافة تقييمك بنجاح");
     };
 
     async function updateItem(id, patch, msg) { await updateDoc(doc(db, "listings", id), patch); showToast(msg); }
     async function deleteItem(id) { await deleteDoc(doc(db, "listings", id)); showToast("تم الحذف"); }
-    function renderAll() { renderPublicGrid(); if (isAdmin) renderAdmin(); }
+    function renderAll() { renderPublicGrid(); if (isStaffLoggedIn()) renderAdmin(); }
 
     const addModal = document.getElementById("addModal");
     const fImageFile = document.getElementById("fImageFile");
@@ -1063,8 +909,7 @@
       const file = fImageFile.files?.[0];
       if (!file) { pendingAddImage = ""; fImagePreview.style.display = "none"; return; }
       pendingAddImage = await fileToCompressedDataUrl(file);
-      fImagePreview.src = pendingAddImage;
-      fImagePreview.style.display = "block";
+      fImagePreview.src = pendingAddImage; fImagePreview.style.display = "block";
     });
 
     document.getElementById("addForm").onsubmit = async (e) => {
@@ -1086,22 +931,41 @@
 
     const loginModal = document.getElementById("adminLoginModal");
     document.getElementById("adminToggleBtn").onclick = () => {
-      if (isAdmin) { document.getElementById("adminPanel").classList.toggle("open"); renderAdmin(); }
+      if (isStaffLoggedIn()) { document.getElementById("adminPanel").classList.toggle("open"); renderAdmin(); }
       else loginModal.classList.add("open");
     };
     document.getElementById("closeLoginBtn").onclick = () => loginModal.classList.remove("open");
 
     document.getElementById("adminLoginForm").onsubmit = (e) => {
       e.preventDefault();
-      if (document.getElementById("adminUser").value.trim() === ADMIN_USER && document.getElementById("adminPass").value === ADMIN_PASS) {
-        isAdmin = true; loginModal.classList.remove("open");
+      const u = document.getElementById("adminUser").value.trim().toLowerCase();
+      const p = document.getElementById("adminPass").value;
+
+      if (u === SUPER_ADMIN_USER && p === SUPER_ADMIN_PASS) {
+        currentSession = { role: "super_admin", username: u, name: "السوبر أدمن" };
+      } else if (u === DEFAULT_MOD_USER && p === DEFAULT_MOD_PASS) {
+        currentSession = { role: "moderator", username: u, name: "مدير الموقع" };
+      } else {
+        const found = managers.find(m => (m.username || "").toLowerCase() === u && m.password === p);
+        if (found) {
+          currentSession = { role: "moderator", username: found.username, name: found.name || found.username };
+        }
+      }
+
+      if (currentSession) {
+        loginModal.classList.remove("open");
         document.getElementById("adminPanel").classList.add("open");
         renderAdmin();
-        showToast("تم تسجيل الدخول كأدمن");
-      } else showToast("بيانات الدخول غير صحيحة");
+        showToast(`تم تسجيل الدخول (${currentSession.role === "super_admin" ? "سوبر أدمن" : "مدير موقع"})`);
+      } else {
+        showToast("بيانات الدخول غير صحيحة");
+      }
     };
 
-    document.getElementById("logoutAdminBtn").onclick = () => { isAdmin = false; document.getElementById("adminPanel").classList.remove("open"); };
+    document.getElementById("logoutAdminBtn").onclick = () => {
+      currentSession = null;
+      document.getElementById("adminPanel").classList.remove("open");
+    };
     document.getElementById("tabPending").onclick = () => { adminTab = "pending"; renderAdmin(); };
     document.getElementById("tabApproved").onclick = () => { adminTab = "approved"; renderAdmin(); };
   </script>
