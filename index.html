@@ -86,6 +86,9 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      max-height: 150px;
+      overflow-y: auto;
+      padding-bottom: 4px;
     }
     .chip {
       padding: 7px 14px;
@@ -96,6 +99,7 @@
       font-weight: 600;
       font-size: 0.88rem;
       cursor: pointer;
+      white-space: nowrap;
     }
     .chip.active {
       background: var(--primary);
@@ -226,7 +230,7 @@
     <div class="wrap top-bar">
       <div>
         <h1>خدمات بني محمد سلطان</h1>
-        <p class="subtitle">دليل شامل للصنايعية، الأطباء، الصيدليات، النقل، والخدمات المحلية</p>
+        <p class="subtitle">دليل شامل للصنايعية، الحرف، المهن، الأطباء، الصيدليات، النقل، والأماكن</p>
       </div>
       <div class="actions">
         <button class="btn btn-gold" id="openAddBtn">+ إضافة رقم جديد</button>
@@ -240,16 +244,7 @@
       <input type="search" id="searchInput" class="search-input" placeholder="ابحث بالاسم، الصنعة، رقم الهاتف، أو العنوان..." />
       <div class="chips" id="categoryChips"></div>
       <div id="craftSubfilterWrap" style="display:none;">
-        <select id="craftSubfilter" style="padding:9px 12px;border-radius:10px;border:1px solid var(--border);max-width:280px;">
-          <option value="">كل تخصصات الصنايعية</option>
-          <option value="سباك">سباك</option>
-          <option value="كهربائي">كهربائي</option>
-          <option value="نجار">نجار</option>
-          <option value="نقاش / محارة">نقاش / محارة</option>
-          <option value="حداد / ألوميتال">حداد / ألوميتال</option>
-          <option value="فني تكييف وثلاجات">فني تكييف وثلاجات</option>
-          <option value="ميكانيكي">ميكانيكي</option>
-        </select>
+        <select id="craftSubfilter" style="padding:9px 12px;border-radius:10px;border:1px solid var(--border);max-width:320px;"></select>
       </div>
     </section>
 
@@ -261,7 +256,7 @@
       <div class="stats">
         <div class="stat"><strong id="statApproved">0</strong><span>منشور</span></div>
         <div class="stat"><strong id="statPending">0</strong><span>قيد المراجعة</span></div>
-        <div class="stat"><strong id="statCats">11</strong><span>تصنيف</span></div>
+        <div class="stat"><strong id="statCats">0</strong><span>تصنيف</span></div>
       </div>
       <div style="display:flex;gap:8px;margin-bottom:14px;">
         <button class="btn btn-primary" id="tabPending">طلبات قيد المراجعة</button>
@@ -288,7 +283,8 @@
         </div>
         <div class="field">
           <label>الصنعة / التخصص *</label>
-          <input type="text" id="fCraft" required placeholder="مثال: سباك / باطنة / صيدلي" />
+          <input type="text" id="fCraft" list="craftSuggestions" required placeholder="مثال: سباك أو باطنة أو صيدلي" />
+          <datalist id="craftSuggestions"></datalist>
         </div>
         <div class="field">
           <label>رقم الهاتف *</label>
@@ -346,6 +342,39 @@
       measurementId: "G-0H0QXPYEDX"
     };
 
+    const CRAFT_SUBCATEGORIES = [
+      "سباك",
+      "كهربائي منازل",
+      "كهربائي لوحات",
+      "نجار موبيليا",
+      "نجار أبواب وشبابيك",
+      "نقاش",
+      "مبيض محارة",
+      "حداد",
+      "فني ألوميتال",
+      "فني زجاج",
+      "مبلط سيراميك",
+      "مبلط رخام",
+      "فني تكييف",
+      "فني ثلاجات",
+      "فني غسالات",
+      "فني سخانات",
+      "فني دش وريسيفر",
+      "فني كاميرات مراقبة",
+      "فني صيانة موبايل",
+      "فني صيانة كمبيوتر",
+      "ميكانيكي سيارات",
+      "ميكانيكي موتوسيكلات",
+      "ميكانيكي تكاتك",
+      "كهربائي سيارات",
+      "سمكري سيارات",
+      "فني دوكو",
+      "سروجي سيارات",
+      "خياط",
+      "حلاق رجالي",
+      "كوافير حريمي"
+    ];
+
     const CATEGORIES = [
       "الصنايعية",
       "الدكاترة",
@@ -357,11 +386,64 @@
       "التكسيات",
       "أصحاب العربيات الأجرة",
       "النقل",
-      "رجال مهمين في البلد"
+      "رجال مهمين في البلد",
+      ...CRAFT_SUBCATEGORIES,
+      "مخابز بلدي",
+      "مخابز أفرنجي",
+      "مطاعم",
+      "كافيهات",
+      "محلات حلويات",
+      "جزارة",
+      "محلات دواجن",
+      "محلات أسماك",
+      "مدرسين",
+      "حضانات",
+      "مراكز تعليمية",
+      "محفظين قرآن",
+      "مكاتب محاماة",
+      "محاسبين",
+      "مكاتب تصوير وطباعة",
+      "خدمات إنترنت",
+      "سمسرة عقارات",
+      "صيانة جرارات ومواتير",
+      "مبيدات وتقاوي",
+      "محلات أعلاف",
+      "إسعاف",
+      "مطافي",
+      "كهرباء",
+      "مياه",
+      "غاز",
+      "أنابيب بوتاجاز",
+      "نظافة",
+      "قاعات أفراح",
+      "فراشة وصوت",
+      "مصورين",
+      "دي جي",
+      "مساجد",
+      "كنائس",
+      "مدارس",
+      "معاهد",
+      "وحدة صحية",
+      "مراكز طبية",
+      "معامل تحاليل",
+      "مراكز أشعة",
+      "مستودعات مواد بناء",
+      "مخازن أسمنت",
+      "مخازن حديد",
+      "مواقف تكاتك",
+      "مواقف سيارات أجرة",
+      "ماكينات ATM",
+      "مكاتب بريد",
+      "فودافون كاش",
+      "ملاعب",
+      "نوادي",
+      "مراكز شباب"
     ];
 
     const ADMIN_USER = "admin";
     const ADMIN_PASS = "bms12344567";
+
+    document.getElementById("statCats").textContent = CATEGORIES.length;
 
     const app = initializeApp(FIREBASE_CONFIG);
     const db = getFirestore(app);
@@ -387,6 +469,14 @@
       showToast("تعذر الاتصال بقاعدة البيانات، تحقق من القواعد (Rules)");
     });
 
+    // تعبئة التخصصات الفرعية واقتراحات الصنعة
+    const craftSubSelect = document.getElementById("craftSubfilter");
+    craftSubSelect.innerHTML = `<option value="">كل تخصصات الصنايعية</option>` +
+      CRAFT_SUBCATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
+
+    const craftDatalist = document.getElementById("craftSuggestions");
+    craftDatalist.innerHTML = CRAFT_SUBCATEGORIES.map(c => `<option value="${c}"></option>`).join("");
+
     // بناء التصنيفات
     const chipsWrap = document.getElementById("categoryChips");
     const fCategory = document.getElementById("fCategory");
@@ -398,7 +488,7 @@
       btn.onclick = () => {
         activeCategory = cat;
         activeCraftSub = "";
-        document.getElementById("craftSubfilter").value = "";
+        craftSubSelect.value = "";
         document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.textContent === cat));
         document.getElementById("craftSubfilterWrap").style.display = cat === "الصنايعية" ? "block" : "none";
         renderPublicGrid();
@@ -412,7 +502,7 @@
       fCategory.appendChild(opt);
     });
 
-    document.getElementById("craftSubfilter").onchange = (e) => {
+    craftSubSelect.onchange = (e) => {
       activeCraftSub = e.target.value;
       renderPublicGrid();
     };
