@@ -27,6 +27,9 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
@@ -37,7 +40,8 @@
       z-index: 20;
       box-shadow: 0 4px 16px rgba(0,0,0,0.08);
     }
-    .wrap { max-width: 1120px; margin: 0 auto; }
+    .wrap { max-width: 1120px; margin: 0 auto; width: 100%; }
+    main.wrap { flex: 1; }
     .top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -47,7 +51,6 @@
     }
     h1 { margin: 0; font-size: 1.6rem; font-weight: 800; }
     .subtitle { margin: 2px 0 0; opacity: 0.9; font-size: 0.95rem; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
     button, select, input { font-family: 'Cairo', sans-serif; }
     .btn {
       border: none;
@@ -59,7 +62,6 @@
       font-size: 0.92rem;
     }
     .btn-gold { background: var(--accent); color: #fff; }
-    .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
@@ -86,7 +88,7 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      max-height: 150px;
+      max-height: 155px;
       overflow-y: auto;
       padding-bottom: 4px;
     }
@@ -100,6 +102,9 @@
       font-size: 0.88rem;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .chip.active {
       background: var(--primary);
@@ -121,6 +126,15 @@
       flex-direction: column;
       gap: 8px;
       box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+      overflow: hidden;
+    }
+    .card-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 4px;
     }
     .badge {
       align-self: flex-start;
@@ -130,6 +144,9 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .name { font-size: 1.15rem; font-weight: 800; margin: 0; }
     .meta { color: var(--muted); font-size: 0.92rem; }
@@ -160,7 +177,7 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       border-radius: 18px;
       padding: 22px;
       max-height: 90vh;
@@ -175,6 +192,7 @@
       border-radius: 10px;
       font-size: 0.95rem;
     }
+    .hint { color: var(--muted); font-size: 0.8rem; margin-top: 4px; display: block; }
 
     .admin-panel {
       display: none;
@@ -210,17 +228,54 @@
       align-items: center;
       justify-content: space-between;
     }
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 16px;
+      margin-top: auto;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .gear-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #94a3b8;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      opacity: 0.65;
+      transition: 0.15s ease;
+    }
+    .gear-btn:hover {
+      opacity: 1;
+      color: var(--primary-dark);
+      background: #f1f5f9;
+      border-color: var(--border);
+    }
     .toast {
       position: fixed;
-      bottom: 20px;
-      left: 20px;
+      bottom: 24px;
+      left: 24px;
       background: #0f172a;
       color: #fff;
-      padding: 12px 18px;
+      padding: 13px 18px;
       border-radius: 12px;
       font-weight: 700;
       display: none;
       z-index: 100;
+      max-width: 90vw;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
     .toast.show { display: block; }
   </style>
@@ -234,7 +289,6 @@
       </div>
       <div class="actions">
         <button class="btn btn-gold" id="openAddBtn">+ إضافة رقم جديد</button>
-        <button class="btn btn-light" id="adminToggleBtn">دخول الأدمن</button>
       </div>
     </div>
   </header>
@@ -268,6 +322,13 @@
     <section class="grid" id="listingsGrid"></section>
   </main>
 
+  <footer>
+    <div class="wrap footer-inner">
+      <span>كل الحقوق محفوظة لـ محمد علي © 2026</span>
+      <button type="button" class="gear-btn" id="adminToggleBtn" title="إعدادات الإدارة" aria-label="إعدادات الإدارة">⚙</button>
+    </div>
+  </footer>
+
   <!-- Modal إضافة رقم -->
   <div class="modal-backdrop" id="addModal">
     <div class="modal">
@@ -294,9 +355,60 @@
           <label>العنوان *</label>
           <input type="text" id="fAddress" required placeholder="مثال: شارع البحر - بني محمد سلطان" />
         </div>
+        <div class="field">
+          <label>صورة (اختياري)</label>
+          <input type="url" id="fImageUrl" placeholder="رابط صورة مباشر (https://...)" />
+          <input type="file" id="fImageFile" accept="image/*" style="margin-top:8px;" />
+          <span class="hint">غير أساسية — يمكنك تركها فارغة أو رفع صورة صغيرة.</span>
+        </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
           <button type="button" class="btn btn-outline" id="closeAddBtn">إلغاء</button>
           <button type="submit" class="btn btn-primary">إرسال للموافقة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal تعديل طلب/رقم للأدمن -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <h3 style="margin-top:0;">تعديل بيانات الطلب</h3>
+      <form id="editForm">
+        <input type="hidden" id="eId" />
+        <div class="field">
+          <label>الاسم *</label>
+          <input type="text" id="eName" required />
+        </div>
+        <div class="field">
+          <label>التصنيف *</label>
+          <select id="eCategory" required></select>
+        </div>
+        <div class="field">
+          <label>الصنعة / التخصص *</label>
+          <input type="text" id="eCraft" list="craftSuggestions" required />
+        </div>
+        <div class="field">
+          <label>رقم الهاتف *</label>
+          <input type="tel" id="ePhone" required />
+        </div>
+        <div class="field">
+          <label>العنوان *</label>
+          <input type="text" id="eAddress" required />
+        </div>
+        <div class="field">
+          <label>رابط الصورة (اختياري)</label>
+          <input type="url" id="eImageUrl" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label>الحالة</label>
+          <select id="eStatus">
+            <option value="pending">قيد المراجعة</option>
+            <option value="approved">منشور</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+          <button type="button" class="btn btn-outline" id="closeEditBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
         </div>
       </form>
     </div>
@@ -342,107 +454,130 @@
       measurementId: "G-0H0QXPYEDX"
     };
 
+    const CATEGORY_ICONS = {
+      "الكل": "🗂️",
+      "الصنايعية": "🛠️",
+      "الدكاترة": "🩺",
+      "الصيدليات": "💊",
+      "نواب مجلس الشعب": "🏛️",
+      "المكاتب": "🏢",
+      "السوبر ماركتات": "🛒",
+      "التكاتك": "🛺",
+      "التكسيات": "🚕",
+      "أصحاب العربيات الأجرة": "🚐",
+      "النقل": "🚚",
+      "رجال مهمين في البلد": "⭐",
+      "سباك": "🔧",
+      "كهربائي منازل": "⚡",
+      "كهربائي لوحات": "🔌",
+      "نجار موبيليا": "🪚",
+      "نجار أبواب وشبابيك": "🚪",
+      "نقاش": "🖌️",
+      "مبيض محارة": "🧱",
+      "حداد": "⚒️",
+      "فني ألوميتال": "🪟",
+      "فني زجاج": "🪞",
+      "مبلط سيراميك": "⬜",
+      "مبلط رخام": "🪨",
+      "فني تكييف": "❄️",
+      "فني ثلاجات": "🧊",
+      "فني غسالات": "🧺",
+      "فني سخانات": "🔥",
+      "فني دش وريسيفر": "📡",
+      "فني كاميرات مراقبة": "📷",
+      "فني صيانة موبايل": "📱",
+      "فني صيانة كمبيوتر": "💻",
+      "ميكانيكي سيارات": "🔩",
+      "ميكانيكي موتوسيكلات": "🏍️",
+      "ميكانيكي تكاتك": "🛠️",
+      "كهربائي سيارات": "🔋",
+      "سمكري سيارات": "🚗",
+      "فني دوكو": "🎨",
+      "سروجي سيارات": "💺",
+      "خياط": "🧵",
+      "حلاق رجالي": "✂️",
+      "كوافير حريمي": "💇‍♀️",
+      "مخابز بلدي": "🥖",
+      "مخابز أفرنجي": "🥐",
+      "مطاعم": "🍽️",
+      "كافيهات": "☕",
+      "محلات حلويات": "🍰",
+      "جزارة": "🥩",
+      "محلات دواجن": "🍗",
+      "محلات أسماك": "🐟",
+      "مدرسين": "📚",
+      "حضانات": "🧸",
+      "مراكز تعليمية": "🏫",
+      "محفظين قرآن": "📖",
+      "مكاتب محاماة": "⚖️",
+      "محاسبين": "📊",
+      "مكاتب تصوير وطباعة": "🖨️",
+      "خدمات إنترنت": "🌐",
+      "سمسرة عقارات": "🏡",
+      "صيانة جرارات ومواتير": "🚜",
+      "مبيدات وتقاوي": "🌱",
+      "محلات أعلاف": "🌾",
+      "إسعاف": "🚑",
+      "مطافي": "🚒",
+      "كهرباء": "💡",
+      "مياه": "💧",
+      "غاز": "🔵",
+      "أنابيب بوتاجاز": "🛢️",
+      "نظافة": "🧹",
+      "قاعات أفراح": "🏛️",
+      "فراشة وصوت": "🔊",
+      "مصورين": "📸",
+      "دي جي": "🎧",
+      "مساجد": "🕌",
+      "كنائس": "⛪",
+      "مدارس": "🎒",
+      "معاهد": "🎓",
+      "وحدة صحية": "🏥",
+      "مراكز طبية": "🩺",
+      "معامل تحاليل": "🧪",
+      "مراكز أشعة": "🩻",
+      "مستودعات مواد بناء": "🏗️",
+      "مخازن أسمنت": "🧱",
+      "مخازن حديد": "⚙️",
+      "مواقف تكاتك": "🚏",
+      "مواقف سيارات أجرة": "🚕",
+      "ماكينات ATM": "🏧",
+      "مكاتب بريد": "✉️",
+      "فودافون كاش": "💳",
+      "ملاعب": "⚽",
+      "نوادي": "🏟️",
+      "مراكز شباب": "🏃"
+    };
+
     const CRAFT_SUBCATEGORIES = [
-      "سباك",
-      "كهربائي منازل",
-      "كهربائي لوحات",
-      "نجار موبيليا",
-      "نجار أبواب وشبابيك",
-      "نقاش",
-      "مبيض محارة",
-      "حداد",
-      "فني ألوميتال",
-      "فني زجاج",
-      "مبلط سيراميك",
-      "مبلط رخام",
-      "فني تكييف",
-      "فني ثلاجات",
-      "فني غسالات",
-      "فني سخانات",
-      "فني دش وريسيفر",
-      "فني كاميرات مراقبة",
-      "فني صيانة موبايل",
-      "فني صيانة كمبيوتر",
-      "ميكانيكي سيارات",
-      "ميكانيكي موتوسيكلات",
-      "ميكانيكي تكاتك",
-      "كهربائي سيارات",
-      "سمكري سيارات",
-      "فني دوكو",
-      "سروجي سيارات",
-      "خياط",
-      "حلاق رجالي",
-      "كوافير حريمي"
+      "سباك", "كهربائي منازل", "كهربائي لوحات", "نجار موبيليا", "نجار أبواب وشبابيك",
+      "نقاش", "مبيض محارة", "حداد", "فني ألوميتال", "فني زجاج",
+      "مبلط سيراميك", "مبلط رخام", "فني تكييف", "فني ثلاجات", "فني غسالات",
+      "فني سخانات", "فني دش وريسيفر", "فني كاميرات مراقبة", "فني صيانة موبايل", "فني صيانة كمبيوتر",
+      "ميكانيكي سيارات", "ميكانيكي موتوسيكلات", "ميكانيكي تكاتك", "كهربائي سيارات", "سمكري سيارات",
+      "فني دوكو", "سروجي سيارات", "خياط", "حلاق رجالي", "كوافير حريمي"
     ];
 
     const CATEGORIES = [
-      "الصنايعية",
-      "الدكاترة",
-      "الصيدليات",
-      "نواب مجلس الشعب",
-      "المكاتب",
-      "السوبر ماركتات",
-      "التكاتك",
-      "التكسيات",
-      "أصحاب العربيات الأجرة",
-      "النقل",
-      "رجال مهمين في البلد",
-      ...CRAFT_SUBCATEGORIES,
-      "مخابز بلدي",
-      "مخابز أفرنجي",
-      "مطاعم",
-      "كافيهات",
-      "محلات حلويات",
-      "جزارة",
-      "محلات دواجن",
-      "محلات أسماك",
-      "مدرسين",
-      "حضانات",
-      "مراكز تعليمية",
-      "محفظين قرآن",
-      "مكاتب محاماة",
-      "محاسبين",
-      "مكاتب تصوير وطباعة",
-      "خدمات إنترنت",
-      "سمسرة عقارات",
-      "صيانة جرارات ومواتير",
-      "مبيدات وتقاوي",
-      "محلات أعلاف",
-      "إسعاف",
-      "مطافي",
-      "كهرباء",
-      "مياه",
-      "غاز",
-      "أنابيب بوتاجاز",
-      "نظافة",
-      "قاعات أفراح",
-      "فراشة وصوت",
-      "مصورين",
-      "دي جي",
-      "مساجد",
-      "كنائس",
-      "مدارس",
-      "معاهد",
-      "وحدة صحية",
-      "مراكز طبية",
-      "معامل تحاليل",
-      "مراكز أشعة",
-      "مستودعات مواد بناء",
-      "مخازن أسمنت",
-      "مخازن حديد",
-      "مواقف تكاتك",
-      "مواقف سيارات أجرة",
-      "ماكينات ATM",
-      "مكاتب بريد",
-      "فودافون كاش",
-      "ملاعب",
-      "نوادي",
-      "مراكز شباب"
+      "الصنايعية", "الدكاترة", "الصيدليات", "نواب مجلس الشعب", "المكاتب",
+      "السوبر ماركتات", "التكاتك", "التكسيات", "أصحاب العربيات الأجرة", "النقل",
+      "رجال مهمين في البلد", ...CRAFT_SUBCATEGORIES,
+      "مخابز بلدي", "مخابز أفرنجي", "مطاعم", "كافيهات", "محلات حلويات",
+      "جزارة", "محلات دواجن", "محلات أسماك", "مدرسين", "حضانات",
+      "مراكز تعليمية", "محفظين قرآن", "مكاتب محاماة", "محاسبين", "مكاتب تصوير وطباعة",
+      "خدمات إنترنت", "سمسرة عقارات", "صيانة جرارات ومواتير", "مبيدات وتقاوي", "محلات أعلاف",
+      "إسعاف", "مطافي", "كهرباء", "مياه", "غاز",
+      "أنابيب بوتاجاز", "نظافة", "قاعات أفراح", "فراشة وصوت", "مصورين",
+      "دي جي", "مساجد", "كنائس", "مدارس", "معاهد",
+      "وحدة صحية", "مراكز طبية", "معامل تحاليل", "مراكز أشعة", "مستودعات مواد بناء",
+      "مخازن أسمنت", "مخازن حديد", "مواقف تكاتك", "مواقف سيارات أجرة", "ماكينات ATM",
+      "مكاتب بريد", "فودافون كاش", "ملاعب", "نوادي", "مراكز شباب"
     ];
 
     const ADMIN_USER = "admin";
     const ADMIN_PASS = "bms12344567";
 
+    const getIcon = (label) => CATEGORY_ICONS[label] || "📌";
     document.getElementById("statCats").textContent = CATEGORIES.length;
 
     const app = initializeApp(FIREBASE_CONFIG);
@@ -457,7 +592,7 @@
     const showToast = (msg) => {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
-      setTimeout(() => toastEl.classList.remove("show"), 3200);
+      setTimeout(() => toastEl.classList.remove("show"), 4200);
     };
 
     const q = query(collection(db, "listings"), orderBy("createdAt", "desc"));
@@ -469,38 +604,36 @@
       showToast("تعذر الاتصال بقاعدة البيانات، تحقق من القواعد (Rules)");
     });
 
-    // تعبئة التخصصات الفرعية واقتراحات الصنعة
     const craftSubSelect = document.getElementById("craftSubfilter");
     craftSubSelect.innerHTML = `<option value="">كل تخصصات الصنايعية</option>` +
-      CRAFT_SUBCATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
+      CRAFT_SUBCATEGORIES.map(c => `<option value="${c}">${getIcon(c)} ${c}</option>`).join("");
 
     const craftDatalist = document.getElementById("craftSuggestions");
     craftDatalist.innerHTML = CRAFT_SUBCATEGORIES.map(c => `<option value="${c}"></option>`).join("");
 
-    // بناء التصنيفات
     const chipsWrap = document.getElementById("categoryChips");
     const fCategory = document.getElementById("fCategory");
+    const eCategory = document.getElementById("eCategory");
+
     ["الكل", ...CATEGORIES].forEach(cat => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "chip" + (cat === "الكل" ? " active" : "");
-      btn.textContent = cat;
+      btn.innerHTML = `<span>${getIcon(cat)}</span><span>${cat}</span>`;
       btn.onclick = () => {
         activeCategory = cat;
         activeCraftSub = "";
         craftSubSelect.value = "";
-        document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.textContent === cat));
+        document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.textContent.includes(cat)));
         document.getElementById("craftSubfilterWrap").style.display = cat === "الصنايعية" ? "block" : "none";
         renderPublicGrid();
       };
       chipsWrap.appendChild(btn);
     });
-    CATEGORIES.forEach(cat => {
-      const opt = document.createElement("option");
-      opt.value = cat;
-      opt.textContent = cat;
-      fCategory.appendChild(opt);
-    });
+
+    const catOptionsHtml = CATEGORIES.map(cat => `<option value="${cat}">${getIcon(cat)} ${cat}</option>`).join("");
+    fCategory.innerHTML = catOptionsHtml;
+    eCategory.innerHTML = catOptionsHtml;
 
     craftSubSelect.onchange = (e) => {
       activeCraftSub = e.target.value;
@@ -512,6 +645,33 @@
       const digits = (p || "").replace(/\D/g, "");
       if (digits.startsWith("01") && digits.length === 11) return "2" + digits;
       return digits;
+    }
+
+    function escapeAttr(val) {
+      return String(val || "").replace(/"/g, "&quot;");
+    }
+
+    function fileToCompressedDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 640;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
     function renderPublicGrid() {
@@ -533,11 +693,15 @@
 
       grid.innerHTML = approved.map(item => {
         const wa = normalizePhone(item.phone);
+        const imgHtml = item.imageUrl
+          ? `<img class="card-img" src="${escapeAttr(item.imageUrl)}" alt="${escapeAttr(item.name)}" loading="lazy" />`
+          : "";
         return `
           <article class="card">
-            <span class="badge">${item.category}</span>
+            ${imgHtml}
+            <span class="badge">${getIcon(item.category)} ${item.category}</span>
             <h3 class="name">${item.name}</h3>
-            <div class="meta">التخصص / الصنعة: <strong>${item.craft || "-"}</strong></div>
+            <div class="meta">التخصص / الصنعة: <strong>${getIcon(item.craft)} ${item.craft || "-"}</strong></div>
             <div class="meta">العنوان: ${item.address || "-"}</div>
             <div class="meta">الهاتف: <span dir="ltr">${item.phone || "-"}</span></div>
             <div class="card-actions">
@@ -565,12 +729,13 @@
       container.innerHTML = list.map(item => `
         <div class="admin-item" data-id="${item.id}">
           <div>
-            <strong>${item.name}</strong> — <span style="color:var(--muted);">${item.craft} | ${item.phone} | ${item.address}</span>
+            <strong>${item.name}</strong> — <span style="color:var(--muted);">${getIcon(item.craft)} ${item.craft} | ${item.phone} | ${item.address}</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <select class="cat-select" style="padding:7px 10px;border-radius:8px;border:1px solid var(--border);">
-              ${CATEGORIES.map(c => `<option value="${c}" ${c === item.category ? "selected" : ""}>${c}</option>`).join("")}
+              ${CATEGORIES.map(c => `<option value="${c}" ${c === item.category ? "selected" : ""}>${getIcon(c)} ${c}</option>`).join("")}
             </select>
+            <button class="btn btn-outline btn-edit">تعديل التفاصيل</button>
             ${item.status === "pending" ? `<button class="btn btn-success btn-approve">موافقة ونشر</button>` : `<button class="btn btn-primary btn-save-cat">حفظ التصنيف</button>`}
             <button class="btn btn-danger btn-delete">حذف</button>
           </div>
@@ -579,12 +744,50 @@
 
       container.querySelectorAll(".admin-item").forEach(row => {
         const id = row.dataset.id;
+        const item = listings.find(x => x.id === id);
         const sel = row.querySelector(".cat-select");
+        row.querySelector(".btn-edit")?.addEventListener("click", () => openEditModal(item));
         row.querySelector(".btn-approve")?.addEventListener("click", () => updateItem(id, { category: sel.value, status: "approved" }, "تمت الموافقة والنشر"));
         row.querySelector(".btn-save-cat")?.addEventListener("click", () => updateItem(id, { category: sel.value }, "تم تحديث التصنيف"));
         row.querySelector(".btn-delete")?.addEventListener("click", () => deleteItem(id));
       });
     }
+
+    // تعديل كامل للطلب
+    const editModal = document.getElementById("editModal");
+    function openEditModal(item) {
+      if (!item) return;
+      document.getElementById("eId").value = item.id;
+      document.getElementById("eName").value = item.name || "";
+      document.getElementById("eCategory").value = item.category || CATEGORIES[0];
+      document.getElementById("eCraft").value = item.craft || "";
+      document.getElementById("ePhone").value = item.phone || "";
+      document.getElementById("eAddress").value = item.address || "";
+      document.getElementById("eImageUrl").value = (item.imageUrl && !item.imageUrl.startsWith("data:")) ? item.imageUrl : "";
+      document.getElementById("eStatus").value = item.status || "pending";
+      editModal.classList.add("open");
+    }
+    document.getElementById("closeEditBtn").onclick = () => editModal.classList.remove("open");
+
+    document.getElementById("editForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("eId").value;
+      const existing = listings.find(x => x.id === id);
+      const typedUrl = document.getElementById("eImageUrl").value.trim();
+      const imageUrl = typedUrl || (existing && existing.imageUrl && existing.imageUrl.startsWith("data:") ? existing.imageUrl : "");
+
+      const patch = {
+        name: document.getElementById("eName").value.trim(),
+        category: document.getElementById("eCategory").value,
+        craft: document.getElementById("eCraft").value.trim(),
+        phone: document.getElementById("ePhone").value.trim(),
+        address: document.getElementById("eAddress").value.trim(),
+        imageUrl,
+        status: document.getElementById("eStatus").value
+      };
+      await updateItem(id, patch, "تم حفظ تعديلات الطلب");
+      editModal.classList.remove("open");
+    };
 
     async function updateItem(id, patch, msg) {
       await updateDoc(doc(db, "listings", id), patch);
@@ -608,22 +811,34 @@
 
     document.getElementById("addForm").onsubmit = async (e) => {
       e.preventDefault();
+      let imageUrl = document.getElementById("fImageUrl").value.trim();
+      const fileInput = document.getElementById("fImageFile");
+      if (!imageUrl && fileInput.files && fileInput.files[0]) {
+        try {
+          imageUrl = await fileToCompressedDataUrl(fileInput.files[0]);
+        } catch {
+          showToast("تعذر قراءة الصورة، سيتم إرسال الطلب بدون صورة");
+          imageUrl = "";
+        }
+      }
+
       const payload = {
         name: document.getElementById("fName").value.trim(),
         category: document.getElementById("fCategory").value,
         craft: document.getElementById("fCraft").value.trim(),
         phone: document.getElementById("fPhone").value.trim(),
         address: document.getElementById("fAddress").value.trim(),
+        imageUrl,
         status: "pending",
         createdAt: Date.now()
       };
       await addDoc(collection(db, "listings"), payload);
       e.target.reset();
       addModal.classList.remove("open");
-      showToast("تم إرسال الرقم للمراجعة وسيظهر بعد موافقة الأدمن");
+      showToast("طلبك تحت المراجعة خلال 24 ساعة");
     };
 
-    // دخول الأدمن
+    // دخول الأدمن عبر أيقونة الترس في الفوتر
     const loginModal = document.getElementById("adminLoginModal");
     document.getElementById("adminToggleBtn").onclick = () => {
       if (isAdmin) {
