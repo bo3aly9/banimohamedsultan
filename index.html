@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خدمات بني محمد سلطان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 24px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { margin: 0; font-size: 1.6rem; font-weight: 800; }
+    .subtitle { margin: 2px 0 0; opacity: 0.9; font-size: 0.95rem; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button, select, input { font-family: 'Cairo', sans-serif; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--accent); color: #fff; }
+    .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .controls {
+      margin: 20px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .badge {
+      align-self: flex-start;
+      background: #e6f4f1;
+      color: var(--primary-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .name { font-size: 1.15rem; font-weight: 800; margin: 0; }
+    .meta { color: var(--muted); font-size: 0.92rem; }
+    .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+    .link-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .call-btn { background: var(--primary); color: #fff; }
+    .wa-btn { background: #16a34a; color: #fff; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 18px;
+      padding: 22px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.9rem; }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .admin-panel {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 40px;
+    }
+    .admin-panel.open { display: block; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.5rem; color: var(--primary-dark); }
+    .admin-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+      z-index: 100;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top-bar">
+      <div>
+        <h1>خدمات بني محمد سلطان</h1>
+        <p class="subtitle">دليل شامل للصنايعية، الأطباء، الصيدليات، النقل، والخدمات المحلية</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-gold" id="openAddBtn">+ إضافة رقم جديد</button>
+        <button class="btn btn-light" id="adminToggleBtn">دخول الأدمن</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" id="publicControls">
+      <input type="search" id="searchInput" class="search-input" placeholder="ابحث بالاسم، الصنعة، رقم الهاتف، أو العنوان..." />
+      <div class="chips" id="categoryChips"></div>
+      <div id="craftSubfilterWrap" style="display:none;">
+        <select id="craftSubfilter" style="padding:9px 12px;border-radius:10px;border:1px solid var(--border);max-width:280px;">
+          <option value="">كل تخصصات الصنايعية</option>
+          <option value="سباك">سباك</option>
+          <option value="كهربائي">كهربائي</option>
+          <option value="نجار">نجار</option>
+          <option value="نقاش / محارة">نقاش / محارة</option>
+          <option value="حداد / ألوميتال">حداد / ألوميتال</option>
+          <option value="فني تكييف وثلاجات">فني تكييف وثلاجات</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="adminPanel">
+      <div class="top-bar">
+        <h2 style="margin:0;">لوحة تحكم الأدمن</h2>
+        <button class="btn btn-outline" id="logoutAdminBtn">خروج من لوحة الأدمن</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="statApproved">0</strong><span>منشور</span></div>
+        <div class="stat"><strong id="statPending">0</strong><span>قيد المراجعة</span></div>
+        <div class="stat"><strong id="statCats">11</strong><span>تصنيف</span></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button class="btn btn-primary" id="tabPending">طلبات قيد المراجعة</button>
+        <button class="btn btn-outline" id="tabApproved">الأرقام المنشورة</button>
+      </div>
+      <div id="adminList"></div>
+    </section>
+
+    <section class="grid" id="listingsGrid"></section>
+  </main>
+
+  <!-- Modal إضافة رقم -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h3 style="margin-top:0;">إضافة رقم جديد للمراجعة</h3>
+      <form id="addForm">
+        <div class="field">
+          <label>الاسم *</label>
+          <input type="text" id="fName" required placeholder="مثال: محمود حسن" />
+        </div>
+        <div class="field">
+          <label>التصنيف *</label>
+          <select id="fCategory" required></select>
+        </div>
+        <div class="field">
+          <label>الصنعة / التخصص *</label>
+          <input type="text" id="fCraft" required placeholder="مثال: سباك / باطنة / صيدلي" />
+        </div>
+        <div class="field">
+          <label>رقم الهاتف *</label>
+          <input type="tel" id="fPhone" required placeholder="010xxxxxxxx" />
+        </div>
+        <div class="field">
+          <label>العنوان *</label>
+          <input type="text" id="fAddress" required placeholder="مثال: شارع البحر - بني محمد سلطان" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+          <button type="button" class="btn btn-outline" id="closeAddBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary">إرسال للموافقة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal دخول الأدمن -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal" style="max-width:380px;">
+      <h3 style="margin-top:0;">تسجيل دخول الأدمن</h3>
+      <form id="adminLoginForm">
+        <div class="field">
+          <label>اسم المستخدم</label>
+          <input type="text" id="adminUser" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label>كلمة المرور</label>
+          <input type="password" id="adminPass" required autocomplete="current-password" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+          <button type="button" class="btn btn-outline" id="closeLoginBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary">دخول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, updateDoc, deleteDoc,
+      doc, onSnapshot, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCa3FrAL9eFdRUFe9OJFK-xW7UJHf4vpV4",
+      authDomain: "banimohamedsultan.firebaseapp.com",
+      projectId: "banimohamedsultan",
+      storageBucket: "banimohamedsultan.firebasestorage.app",
+      messagingSenderId: "995556161308",
+      appId: "1:995556161308:web:76fd25a4959e2078ba2cd9",
+      measurementId: "G-0H0QXPYEDX"
+    };
+
+    const CATEGORIES = [
+      "الصنايعية",
+      "الدكاترة",
+      "الصيدليات",
+      "نواب مجلس الشعب",
+      "المكاتب",
+      "السوبر ماركتات",
+      "التكاتك",
+      "التكسيات",
+      "أصحاب العربيات الأجرة",
+      "النقل",
+      "رجال مهمين في البلد"
+    ];
+
+    const ADMIN_USER = "admin";
+    const ADMIN_PASS = "bms12344567";
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getFirestore(app);
+    let listings = [];
+    let activeCategory = "الكل";
+    let activeCraftSub = "";
+    let isAdmin = false;
+    let adminTab = "pending";
+
+    const toastEl = document.getElementById("toast");
+    const showToast = (msg) => {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 3200);
+    };
+
+    const q = query(collection(db, "listings"), orderBy("createdAt", "desc"));
+    onSnapshot(q, (snap) => {
+      listings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderAll();
+    }, (err) => {
+      console.error(err);
+      showToast("تعذر الاتصال بقاعدة البيانات، تحقق من القواعد (Rules)");
+    });
+
+    // بناء التصنيفات
+    const chipsWrap = document.getElementById("categoryChips");
+    const fCategory = document.getElementById("fCategory");
+    ["الكل", ...CATEGORIES].forEach(cat => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (cat === "الكل" ? " active" : "");
+      btn.textContent = cat;
+      btn.onclick = () => {
+        activeCategory = cat;
+        activeCraftSub = "";
+        document.getElementById("craftSubfilter").value = "";
+        document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.textContent === cat));
+        document.getElementById("craftSubfilterWrap").style.display = cat === "الصنايعية" ? "block" : "none";
+        renderPublicGrid();
+      };
+      chipsWrap.appendChild(btn);
+    });
+    CATEGORIES.forEach(cat => {
+      const opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat;
+      fCategory.appendChild(opt);
+    });
+
+    document.getElementById("craftSubfilter").onchange = (e) => {
+      activeCraftSub = e.target.value;
+      renderPublicGrid();
+    };
+    document.getElementById("searchInput").oninput = renderPublicGrid;
+
+    function normalizePhone(p) {
+      const digits = (p || "").replace(/\D/g, "");
+      if (digits.startsWith("01") && digits.length === 11) return "2" + digits;
+      return digits;
+    }
+
+    function renderPublicGrid() {
+      const qText = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("listingsGrid");
+      const approved = listings.filter(item => {
+        if (item.status !== "approved") return false;
+        if (activeCategory !== "الكل" && item.category !== activeCategory) return false;
+        if (activeCategory === "الصنايعية" && activeCraftSub && !(item.craft || "").includes(activeCraftSub)) return false;
+        if (!qText) return true;
+        return [item.name, item.category, item.craft, item.phone, item.address]
+          .some(v => (v || "").toLowerCase().includes(qText));
+      });
+
+      if (!approved.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">لا توجد أرقام منشورة حالياً. أضف أول رقم ثم وافق عليه من لوحة الأدمن.</p>`;
+        return;
+      }
+
+      grid.innerHTML = approved.map(item => {
+        const wa = normalizePhone(item.phone);
+        return `
+          <article class="card">
+            <span class="badge">${item.category}</span>
+            <h3 class="name">${item.name}</h3>
+            <div class="meta">التخصص / الصنعة: <strong>${item.craft || "-"}</strong></div>
+            <div class="meta">العنوان: ${item.address || "-"}</div>
+            <div class="meta">الهاتف: <span dir="ltr">${item.phone || "-"}</span></div>
+            <div class="card-actions">
+              <a class="link-btn call-btn" href="tel:${item.phone}">اتصال</a>
+              <a class="link-btn wa-btn" target="_blank" rel="noopener" href="https://wa.me/${wa}">واتساب</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAdmin() {
+      const approved = listings.filter(x => x.status === "approved");
+      const pending = listings.filter(x => x.status === "pending");
+      document.getElementById("statApproved").textContent = approved.length;
+      document.getElementById("statPending").textContent = pending.length;
+
+      const list = adminTab === "pending" ? pending : approved;
+      const container = document.getElementById("adminList");
+      if (!list.length) {
+        container.innerHTML = `<p style="color:var(--muted);">لا توجد عناصر في هذا التبويب.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="admin-item" data-id="${item.id}">
+          <div>
+            <strong>${item.name}</strong> — <span style="color:var(--muted);">${item.craft} | ${item.phone} | ${item.address}</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select class="cat-select" style="padding:7px 10px;border-radius:8px;border:1px solid var(--border);">
+              ${CATEGORIES.map(c => `<option value="${c}" ${c === item.category ? "selected" : ""}>${c}</option>`).join("")}
+            </select>
+            ${item.status === "pending" ? `<button class="btn btn-success btn-approve">موافقة ونشر</button>` : `<button class="btn btn-primary btn-save-cat">حفظ التصنيف</button>`}
+            <button class="btn btn-danger btn-delete">حذف</button>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".admin-item").forEach(row => {
+        const id = row.dataset.id;
+        const sel = row.querySelector(".cat-select");
+        row.querySelector(".btn-approve")?.addEventListener("click", () => updateItem(id, { category: sel.value, status: "approved" }, "تمت الموافقة والنشر"));
+        row.querySelector(".btn-save-cat")?.addEventListener("click", () => updateItem(id, { category: sel.value }, "تم تحديث التصنيف"));
+        row.querySelector(".btn-delete")?.addEventListener("click", () => deleteItem(id));
+      });
+    }
+
+    async function updateItem(id, patch, msg) {
+      await updateDoc(doc(db, "listings", id), patch);
+      showToast(msg);
+    }
+
+    async function deleteItem(id) {
+      await deleteDoc(doc(db, "listings", id));
+      showToast("تم الحذف");
+    }
+
+    function renderAll() {
+      renderPublicGrid();
+      if (isAdmin) renderAdmin();
+    }
+
+    // إضافة رقم
+    const addModal = document.getElementById("addModal");
+    document.getElementById("openAddBtn").onclick = () => addModal.classList.add("open");
+    document.getElementById("closeAddBtn").onclick = () => addModal.classList.remove("open");
+
+    document.getElementById("addForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("fName").value.trim(),
+        category: document.getElementById("fCategory").value,
+        craft: document.getElementById("fCraft").value.trim(),
+        phone: document.getElementById("fPhone").value.trim(),
+        address: document.getElementById("fAddress").value.trim(),
+        status: "pending",
+        createdAt: Date.now()
+      };
+      await addDoc(collection(db, "listings"), payload);
+      e.target.reset();
+      addModal.classList.remove("open");
+      showToast("تم إرسال الرقم للمراجعة وسيظهر بعد موافقة الأدمن");
+    };
+
+    // دخول الأدمن
+    const loginModal = document.getElementById("adminLoginModal");
+    document.getElementById("adminToggleBtn").onclick = () => {
+      if (isAdmin) {
+        document.getElementById("adminPanel").classList.toggle("open");
+        renderAdmin();
+      } else {
+        loginModal.classList.add("open");
+      }
+    };
+    document.getElementById("closeLoginBtn").onclick = () => loginModal.classList.remove("open");
+
+    document.getElementById("adminLoginForm").onsubmit = (e) => {
+      e.preventDefault();
+      const u = document.getElementById("adminUser").value.trim();
+      const p = document.getElementById("adminPass").value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        isAdmin = true;
+        loginModal.classList.remove("open");
+        document.getElementById("adminPanel").classList.add("open");
+        renderAdmin();
+        showToast("تم تسجيل الدخول كأدمن");
+      } else {
+        showToast("بيانات الدخول غير صحيحة");
+      }
+    };
+
+    document.getElementById("logoutAdminBtn").onclick = () => {
+      isAdmin = false;
+      document.getElementById("adminPanel").classList.remove("open");
+    };
+
+    document.getElementById("tabPending").onclick = () => { adminTab = "pending"; renderAdmin(); };
+    document.getElementById("tabApproved").onclick = () => { adminTab = "approved"; renderAdmin(); };
+  </script>
+</body>
+</html>
