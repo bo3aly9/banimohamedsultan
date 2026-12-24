@@ -740,6 +740,63 @@
     @media (max-width: 420px) {
       .top-flag { font-size: 0.72rem; padding: 3px 10px; }
     }
+
+    
+
+    /* ---------- v4.2: إخفاء / إظهار الإعلانات ---------- */
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .admin-tabs .btn { display: inline-flex; align-items: center; gap: 8px; }
+    .admin-tabs .tab-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 20px; padding: 0 7px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; line-height: 1;
+      background: rgba(255, 255, 255, 0.92); color: var(--primary-dark);
+      border: 1px solid rgba(15, 118, 110, 0.16);
+    }
+    .stat-hidden strong { color: var(--muted); }
+    .admin-item--hidden {
+      background: repeating-linear-gradient(135deg, #f5f8f7, #f5f8f7 9px, #eef3f1 9px, #eef3f1 18px);
+      border-style: dashed; border-color: rgba(92, 116, 114, 0.4);
+    }
+    .admin-item--hidden strong { color: var(--muted); }
+    .hidden-badge {
+      display: inline-flex; align-items: center; gap: 5px; vertical-align: middle;
+      margin-inline-start: 8px; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 800; color: #4b5563; letter-spacing: 0;
+      background: rgba(255, 255, 255, 0.95); border: 1px dashed rgba(92, 116, 114, 0.55);
+      box-shadow: inset 0 1px 0 #fff;
+    }
+    .hidden-badge svg { width: 13px; height: 13px; }
+    .btn-hide, .btn-show { display: inline-flex; align-items: center; gap: 6px; }
+    .btn-hide svg, .btn-show svg { flex-shrink: 0; }
+    .btn-hide {
+      color: #92400e; border-color: rgba(217, 119, 6, 0.38);
+      background: linear-gradient(135deg, rgba(255, 251, 240, 0.96), rgba(254, 240, 214, 0.9));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 14px rgba(180, 120, 20, 0.14);
+      -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%);
+    }
+    .btn-hide:hover { border-color: rgba(217, 119, 6, 0.62); background: linear-gradient(135deg, #fffdf6, #fdeccb); }
+    .btn-show {
+      color: var(--primary-dark); border-color: rgba(15, 118, 110, 0.38);
+      background: linear-gradient(135deg, rgba(240, 253, 250, 0.96), rgba(204, 251, 241, 0.88));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 14px rgba(6, 40, 36, 0.12);
+      -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%);
+    }
+    .btn-show:hover { border-color: rgba(15, 118, 110, 0.62); background: linear-gradient(135deg, #f0fdfa, #cbfbf1); }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .btn-hide { background: #fff8ec; }
+      .btn-show { background: #ecfdf5; }
+    }
+
+    #adminList .admin-item .btn { white-space: nowrap; flex: 0 0 auto; align-items: center; }
+    #adminList .admin-item .btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    #adminList .admin-item .cat-select { max-width: 190px; }
+    #adminList .admin-item > div:last-child { justify-content: flex-end; }
+    .hidden-badge svg { width: 13px; height: 13px; flex: 0 0 auto; }
+    @media (max-width: 640px) {
+      .admin-tabs .btn { font-size: 0.82rem; padding: 9px 12px; }
+      .admin-item--hidden .hidden-badge { margin-inline-start: 6px; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -870,10 +927,12 @@
         <div class="stat"><strong id="statApproved">0</strong><span>منشور</span></div>
         <div class="stat"><strong id="statPending">0</strong><span>قيد المراجعة</span></div>
         <div class="stat"><strong id="statCats">0</strong><span>تصنيف</span></div>
+        <div class="stat stat-hidden"><strong id="statHidden">0</strong><span>مخفي</span></div>
       </div>
-      <div style="display:flex;gap:8px;margin-bottom:14px;">
-        <button class="btn btn-primary" id="tabPending">طلبات قيد المراجعة</button>
-        <button class="btn btn-outline" id="tabApproved">الأرقام المنشورة</button>
+      <div class="admin-tabs">
+        <button class="btn btn-primary" id="tabPending" aria-pressed="true">طلبات قيد المراجعة<span class="tab-count" id="cntPending">0</span></button>
+        <button class="btn btn-outline" id="tabApproved" aria-pressed="false">الأرقام المنشورة<span class="tab-count" id="cntApproved">0</span></button>
+        <button class="btn btn-outline" id="tabHidden" aria-pressed="false">مخفي<span class="tab-count" id="cntHidden">0</span></button>
       </div>
       <div id="adminList"></div>
 
@@ -988,7 +1047,7 @@
           </div>
           <img id="eImagePreview" alt="معاينة الصورة" style="display:none;width:100%;max-height:175px;object-fit:cover;border-radius:12px;margin-top:8px;border:1px solid var(--border);" />
         </div>
-        <div class="field"><label>الحالة</label><select id="eStatus"><option value="pending">قيد المراجعة</option><option value="approved">منشور</option></select></div>
+        <div class="field"><label>الحالة</label><select id="eStatus"><option value="pending">قيد المراجعة</option><option value="approved">منشور</option><option value="hidden">مخفي</option></select></div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
           <button type="button" class="btn btn-outline" id="closeEditBtn">إلغاء</button>
           <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
@@ -1601,7 +1660,7 @@
     function updateFavUi() {
       const cnt = document.getElementById("favCount");
       const btn = document.getElementById("favBtn");
-      if (cnt) cnt.textContent = String(favorites.size);
+      if (cnt) cnt.textContent = String(listings.filter(x => x.status === "approved" && favorites.has(String(x.id))).length);
       if (btn) {
         btn.classList.toggle("active", favOnly);
         btn.setAttribute("aria-pressed", favOnly ? "true" : "false");
@@ -1789,6 +1848,14 @@
       topRatedIds = computeTopRated();
       list = sortListings(list);
 
+      if (currentListingId && document.getElementById("listingModal").classList.contains("open")) {
+        const cur = listings.find(x => String(x.id) === String(currentListingId));
+        if (!cur || cur.status !== "approved") {
+          closeListingModal();
+          showToast("الإعلان مش متاح حاليًا");
+        }
+      }
+
       const totalApproved = listings.filter(i => i.status === "approved").length;
       const countEl = document.getElementById("resultsCount");
       if (countEl) {
@@ -1824,23 +1891,40 @@
     function renderAdmin() {
       const approved = listings.filter(x => x.status === "approved");
       const pending = listings.filter(x => x.status === "pending");
+      const hidden = listings.filter(x => x.status === "hidden");
       document.getElementById("statApproved").textContent = approved.length;
       document.getElementById("statPending").textContent = pending.length;
+      const statHiddenEl = document.getElementById("statHidden");
+      if (statHiddenEl) statHiddenEl.textContent = hidden.length;
 
-      const list = adminTab === "pending" ? pending : approved;
+      [["tabPending", "pending", pending.length], ["tabApproved", "approved", approved.length], ["tabHidden", "hidden", hidden.length]]
+        .forEach(([btnId, key, n]) => {
+          const b = document.getElementById(btnId);
+          if (!b) return;
+          const on = adminTab === key;
+          b.classList.toggle("btn-primary", on);
+          b.classList.toggle("btn-outline", !on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          const c = b.querySelector(".tab-count");
+          if (c) c.textContent = String(n);
+        });
+
+      const list = adminTab === "pending" ? pending : (adminTab === "hidden" ? hidden : approved);
       const container = document.getElementById("adminList");
       if (!list.length) {
-        container.innerHTML = `<p style="color:var(--muted);">لا توجد عناصر في هذا التبويب.</p>`;
+        container.innerHTML = `<p style="color:var(--muted);">${adminTab === "hidden" ? "مفيش أرقام مخفية دلوقتي." : "لا توجد عناصر في هذا التبويب."}</p>`;
       } else {
         container.innerHTML = list.map(item => `
-          <div class="admin-item" data-id="${item.id}">
-            <div><strong>${escapeHtml(item.name)}</strong> — <span style="color:var(--muted);">${getIcon(item.craft)} ${escapeHtml(item.craft)} | ${escapeHtml(item.phone)} | ${escapeHtml(item.address)}</span></div>
+          <div class="admin-item${item.status === "hidden" ? " admin-item--hidden" : ""}" data-id="${item.id}">
+            <div><strong>${escapeHtml(item.name)}</strong>${item.status === "hidden" ? `<span class="hidden-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M6.6 6.6A18.4 18.4 0 0 0 2 12s3.6 7 10 7a9.3 9.3 0 0 0 5.4-1.6"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M2 2l20 20"/></svg> مخفي</span>` : ""} — <span style="color:var(--muted);">${getIcon(item.craft)} ${escapeHtml(item.craft)} | ${escapeHtml(item.phone)} | ${escapeHtml(item.address)}</span></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <select class="cat-select" style="padding:7px 10px;border-radius:8px;border:1px solid var(--border);">
                 ${CATEGORIES.map(c => `<option value="${c}" ${c === item.category ? "selected" : ""}>${getIcon(c)} ${c}</option>`).join("")}
               </select>
               <button class="btn btn-outline btn-edit">تعديل التفاصيل</button>
               ${item.status === "pending" ? `<button class="btn btn-success btn-approve">موافقة ونشر</button>` : `<button class="btn btn-primary btn-save-cat">حفظ التصنيف</button>`}
+              ${item.status === "approved" ? `<button class="btn btn-hide" title="إخفاء من الموقع العام" aria-label="إخفاء الإعلان"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M6.6 6.6A18.4 18.4 0 0 0 2 12s3.6 7 10 7a9.3 9.3 0 0 0 5.4-1.6"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M2 2l20 20"/></svg>إخفاء</button>` : ""}
+              ${item.status === "hidden" ? `<button class="btn btn-show" title="إظهار في الموقع العام" aria-label="إظهار الإعلان"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>إظهار</button>` : ""}
               <button class="btn btn-danger btn-delete">حذف</button>
             </div>
           </div>
@@ -1853,6 +1937,14 @@
           row.querySelector(".btn-edit")?.addEventListener("click", () => openEditModal(item));
           row.querySelector(".btn-approve")?.addEventListener("click", () => updateItem(id, { category: sel.value, status: "approved" }, "تمت الموافقة والنشر"));
           row.querySelector(".btn-save-cat")?.addEventListener("click", () => updateItem(id, { category: sel.value }, "تم تحديث التصنيف"));
+          row.querySelector(".btn-hide")?.addEventListener("click", (e) => {
+            const btn = e.currentTarget; btn.disabled = true;
+            updateItem(id, { status: "hidden" }, "تم إخفاء الإعلان من الموقع").finally(() => { btn.disabled = false; });
+          });
+          row.querySelector(".btn-show")?.addEventListener("click", (e) => {
+            const btn = e.currentTarget; btn.disabled = true;
+            updateItem(id, { status: "approved" }, "تم إرجاع الإعلان للموقع").finally(() => { btn.disabled = false; });
+          });
           row.querySelector(".btn-delete")?.addEventListener("click", () => deleteItem(id));
         });
       }
@@ -2096,6 +2188,7 @@
       try { id = decodeURIComponent(id); } catch (err) { /* سيبه زي ما هو */ }
       const item = listings.find(x => x.id === id);
       if (!item) { showToast("الإعلان غير موجود أو اتحذف"); return; }
+      if (item.status === "hidden") { showToast("الإعلان مش متاح حاليًا"); return; }
       if (item.status !== "approved") { showToast("الإعلان ده لسه قيد المراجعة"); return; }
       highlightCard(id);
       openListingModal(id);
@@ -2229,6 +2322,7 @@
     };
     document.getElementById("tabPending").onclick = () => { adminTab = "pending"; renderAdmin(); };
     document.getElementById("tabApproved").onclick = () => { adminTab = "approved"; renderAdmin(); };
+    document.getElementById("tabHidden").onclick = () => { adminTab = "hidden"; renderAdmin(); };
 
     // ===== v3: ربط الأزرار الجديدة =====
     document.getElementById("brandHome").addEventListener("click", (e) => { e.preventDefault(); goHome(); });
